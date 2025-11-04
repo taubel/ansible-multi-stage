@@ -2,5 +2,8 @@
 ---
 # tasks file for webserver
 
-- name: List contents
-  ansible.builtin.command: ls
+- name: Run webserver container
+  community.docker.docker_container:
+    name: webserver
+    image: nginx:latest
+    state: started

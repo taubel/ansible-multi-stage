@@ -2,5 +2,10 @@
 ---
 # tasks file for database
 
-- name: List contents
-  ansible.builtin.command: ls
+- name: Run database container
+  community.docker.docker_container:
+    name: database
+    image: postgres:latest
+    state: started
+    env:
+      POSTGRES_PASSWORD: mysecretpassword
