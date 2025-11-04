@@ -1,0 +1,11 @@
+- name: Update web servers
+  hosts: web
+  gather_facts: no
+  roles:
+    - webserver
+
+- name: Update databases
+  hosts: db
+  gather_facts: no
+  roles:
+    - database
