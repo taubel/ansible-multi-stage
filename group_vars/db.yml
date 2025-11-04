@@ -1,0 +1,3 @@
+---
+docker_image: postgres:latest
+docker_container_name: database

@@ -1,3 +1,4 @@
+---
 - name: Update web servers
   hosts: web
   gather_facts: no

@@ -1,0 +1,3 @@
+---
+docker_image: nginx:latest
+docker_container_name: webserver
