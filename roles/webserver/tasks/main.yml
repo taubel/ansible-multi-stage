@@ -1,9 +1,23 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # tasks file for webserver
+- name: Create webserver app directory
+  ansible.builtin.file:
+    path: "srv/{{ env_name }}/html"
+    state: directory
+    recurse: yes
+
+- name: Generate index.html
+  ansible.builtin.template:
+    src: templates/index.html.j2
+    dest: "srv/{{ env_name }}/html/index.html"
 
 - name: Run webserver container
   community.docker.docker_container:
     name: "{{ docker_container_name }}"
     image: "{{ docker_image }}"
     state: started
+    ports:
+      - "{{ http_port }}:80"
+    volumes:
+      - "./srv/{{ env_name }}/html:/usr/share/nginx/html:ro"
