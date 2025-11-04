@@ -3,3 +3,7 @@ localhost1 ansible_connection=local
 
 [db]
 localhost2 ansible_connection=local
+
+[production:children]
+web
+db

@@ -1,0 +1,9 @@
+[web]
+localhost3 ansible_connection=local
+
+[db]
+localhost4 ansible_connection=local
+
+[staging:children]
+web
+db
