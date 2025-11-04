@@ -8,4 +8,4 @@
     image: "{{ docker_image }}"
     state: started
     env:
-      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_PASSWORD: "{{ postgres_password }}"
